@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task 03</title>
     <style>
-        div {
+        #myDivas > div {
             display: inline-block;
             width: 100px;
             height: 100px;
@@ -18,9 +18,12 @@
 </head>
 
 <body>
-    <div></div>
-    <div></div>
-    <div></div>
+    <div id="myDivas">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    
 
     <script>
         /*
@@ -29,7 +32,24 @@
         красного цвета на соответствующий div. Если зажаты клавиши Ctrl + A, то красная рамка добавляется сразу
         для всех div
         */
-       let allDivs = document.querySelectorAll()
+       let allDivs = document.querySelectorAll("#myDivas > div");
+       document.addEventListener("keydown", function(event) {
+        if (event.key === "1"){
+            allDivs[0].style.border = "3px solid red";
+        }
+        else if (event.key === "2"){
+            allDivs[1].style.border = "3px solid red";
+        }
+        else if (event.key === "3"){
+            allDivs[2].style.border = "3px solid red";
+        }
+        else if (event.ctrlKey && (event.key === "a" || event.key === "A")){
+            for (let i = 0; i < allDivs.length; i++){
+                allDivs[i].style.border = "3px solid red";
+            }
+        }
+       });
+       
     </script>
 </body>
 
