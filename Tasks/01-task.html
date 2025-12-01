@@ -12,9 +12,6 @@
             height: 100px;
             background-color: black;
         }
-        .green{
-            background-color: green;
-        }
     </style>
 </head>
 
@@ -31,9 +28,15 @@
         */
        let divColor = document.querySelector("#colorOutput");
 
-       divColor.addEventListener("keydown", function(event){
+       document.addEventListener("keydown", function(event){
         if (event.key === "g" || event.key === "G"){
-            divColor.classList.add("green");
+            divColor.style.backgroundColor = "green";
+        }
+        else if(event.key === "r" || event.key === "R"){
+            divColor.style.backgroundColor = "red";
+        }
+        else if(event.key === "b" || event.key === "B"){
+            divColor.style.backgroundColor = "blue";
         }
        });
     </script>
