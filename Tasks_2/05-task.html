@@ -154,6 +154,7 @@
         ];
 
         let uslerList = document.querySelector("#userList");
+        let outputDiv = document.querySelector("#output");
 
         for (let index = 0; index < users.length; index++) {
             const currentUser = users[index];
@@ -162,6 +163,15 @@
             li.addEventListener("mouseenter", mouseEnterHandler);
             li.dataset.userNumber = index;
             uslerList.append(li);
+        }
+        function mouseEnterHandler(){
+            let index = event.target.dataset.userNumber;
+            let user = users[index];
+            outputDiv.innerHTML = `
+            <p>Age: ${user.age}</p>
+            <p>Balance: ${user.balance}</p>
+            <p>Company: ${user.company}</p>
+            <p>Email: ${user.email}</p>`;
         }
     </script>
 </body>
